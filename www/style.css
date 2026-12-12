@@ -33,7 +33,10 @@ small{color:var(--mut)}
 input[type=text],#minput,#ntitle,#tinput{background:#0e0e10;border:1px solid #333;color:#fff;border-radius:8px;padding:12px;font-size:15px;width:100%}
 #tinput{flex:1}
 .todo{display:flex;align-items:center;gap:12px}
-.todo input{width:22px;height:22px;accent-color:var(--red)}
+.todo input{appearance:none;-webkit-appearance:none;width:28px;height:28px;flex-shrink:0;border:2px solid var(--red);border-radius:8px;background:#0e0e10;display:grid;place-content:center;margin:0}
+.todo input::after{content:"✓";color:#fff;font-size:20px;font-weight:800;transform:scale(0);transition:transform .15s}
+.todo input:checked{background:var(--red)}
+.todo input:checked::after{transform:scale(1)}
 .todo span{flex:1}
 .todo.done span{text-decoration:line-through;color:var(--mut)}
 .overlay{position:fixed;inset:0;background:#0a0a0b;display:flex;flex-direction:column;z-index:10}
