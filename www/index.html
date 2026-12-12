@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>StudyHub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="back" class="icon" hidden>‹</button>
+  <h1 id="title">Subjects</h1>
+  <div class="logo">STUDY<span>HUB</span></div>
+</header>
+
+<main id="main"></main>
+
+<nav>
+  <button data-tab="subjects" class="on">📚<small>Subjects</small></button>
+  <button data-tab="notes">✍️<small>Notes</small></button>
+  <button data-tab="todo">✅<small>To-Do</small></button>
+</nav>
+
+<input type="file" id="picker" accept="application/pdf,image/*" multiple hidden>
+
+<!-- File viewer -->
+<div id="viewer" class="overlay" hidden>
+  <div class="obar">
+    <button id="vclose" class="icon">✕</button>
+    <span id="vname"></span>
+    <button id="zout" class="icon">−</button>
+    <button id="zin" class="icon">+</button>
+  </div>
+  <div id="vbody"></div>
+</div>
+
+<!-- Note editor -->
+<div id="editor" class="overlay" hidden>
+  <div class="obar">
+    <button id="eclose" class="icon">‹</button>
+    <input id="ntitle" placeholder="Note title">
+    <button id="esave" class="btn sm">Save</button>
+  </div>
+  <div class="tools">
+    <button data-tool="pen" class="on">✏️</button>
+    <button data-tool="eraser">🧽</button>
+    <button data-tool="scroll">✋</button>
+    <button id="undo">↩️</button>
+    <button id="clear">🗑</button>
+    <span class="colors">
+      <i data-c="#ffffff" style="background:#fff"></i>
+      <i data-c="#ff2b3a" style="background:#ff2b3a"></i>
+      <i data-c="#ffd93b" style="background:#ffd93b"></i>
+      <i data-c="#3bd3ff" style="background:#3bd3ff"></i>
+      <i data-c="#4cff8a" style="background:#4cff8a"></i>
+    </span>
+    <input type="range" id="size" min="1" max="20" value="4">
+  </div>
+  <div id="padwrap"><canvas id="pad"></canvas></div>
+</div>
+
+<!-- Input modal -->
+<div id="modal" class="overlay center" hidden>
+  <div class="box">
+    <h3 id="mtitle"></h3>
+    <input id="minput">
+    <div class="row">
+      <button id="mcancel" class="btn ghost">Cancel</button>
+      <button id="mok" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="lib/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
